@@ -60,6 +60,7 @@ describe("Codex provider", () => {
           networkAccessEnabled: true,
           webSearchEnabled: true,
           additionalDirectories: ["docs"],
+          workingDirectory: "/search-cwd",
         },
       },
       {
@@ -89,7 +90,7 @@ describe("Codex provider", () => {
       skipGitRepoCheck: true,
       webSearchEnabled: true,
       webSearchMode: "cached",
-      workingDirectory: "/repo",
+      workingDirectory: "/search-cwd",
     });
 
     const outputSchema = runStreamedMock.mock.calls[0]?.[1]?.outputSchema;

@@ -78,9 +78,10 @@ const codexImplementation = {
   createTemplate(): Codex {
     return {
       options: {
+        modelReasoningEffort: "low",
         networkAccessEnabled: true,
         webSearchEnabled: true,
-        webSearchMode: "live",
+        webSearchMode: "cached",
       },
     };
   },
@@ -179,14 +180,16 @@ function buildCodexSearchThreadOptions(
     approvalPolicy: "never" as const,
     model: callOptions.model ?? providerOptions?.model,
     modelReasoningEffort:
-      callOptions.modelReasoningEffort ?? providerOptions?.modelReasoningEffort,
+      callOptions.modelReasoningEffort ??
+      providerOptions?.modelReasoningEffort ??
+      "low",
     networkAccessEnabled: providerOptions?.networkAccessEnabled ?? true,
     sandboxMode: "read-only" as const,
     skipGitRepoCheck: true,
     webSearchEnabled: providerOptions?.webSearchEnabled ?? true,
     webSearchMode:
-      callOptions.webSearchMode ?? providerOptions?.webSearchMode ?? "live",
-    workingDirectory: cwd,
+      callOptions.webSearchMode ?? providerOptions?.webSearchMode ?? "cached",
+    workingDirectory: readNonEmptyString(providerOptions?.workingDirectory) ?? cwd,
   };
 }
 

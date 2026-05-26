@@ -139,6 +139,7 @@ export interface CodexOptions {
   webSearchMode?: WebSearchMode;
   webSearchEnabled?: boolean;
   additionalDirectories?: string[];
+  workingDirectory?: string;
 }
 
 export interface GeminiOptions {

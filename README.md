@@ -290,8 +290,12 @@ scope, or account ID is usually wrong.
 
 - SDK: `@openai/codex-sdk`
 - Runs in read-only mode with web search enabled
-- Exposes `model`, `modelReasoningEffort`, and `webSearchMode` as provider
-  options for `web_search`
+- Exposes `model`, `modelReasoningEffort`, `webSearchMode`, and
+  `workingDirectory` as provider options for `web_search`
+- Defaults to `modelReasoningEffort: "low"` and `webSearchMode: "cached"`
+  to avoid the slowest agent/search path while still keeping web search enabled
+- `workingDirectory` can isolate search runs from project-specific Codex config
+  or MCP startup overhead
 - Best if you already use the local Codex CLI and auth flow
 
 </details>

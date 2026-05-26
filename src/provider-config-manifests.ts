@@ -184,7 +184,7 @@ const PROVIDER_SETTINGS = {
       valuesSetting<Codex>({
         id: "modelReasoningEffort",
         label: "Reasoning effort",
-        help: "Reasoning depth for Codex. 'default' uses the SDK default.",
+        help: "Reasoning depth for Codex. 'default' uses the faster supported 'low' default for web search.",
         values: ["default", "minimal", "low", "medium", "high", "xhigh"],
         getValue: (config) =>
           getCodexOptions(config)?.modelReasoningEffort ?? "default",
@@ -202,7 +202,7 @@ const PROVIDER_SETTINGS = {
       valuesSetting<Codex>({
         id: "webSearchMode",
         label: "Web search mode",
-        help: "How Codex should source web results. 'default' currently behaves like 'live'.",
+        help: "How Codex should source web results. 'default' currently behaves like 'cached'.",
         values: ["default", "disabled", "cached", "live"],
         getValue: (config) =>
           getCodexOptions(config)?.webSearchMode ?? "default",
@@ -243,6 +243,23 @@ const PROVIDER_SETTINGS = {
           assignOptionalBoolean(
             ensureCodexOptions(config) as Record<string, unknown>,
             "webSearchEnabled",
+            value,
+          );
+          cleanupEmpty(config, "options");
+        },
+      }),
+      stringSetting<Codex>({
+        id: "workingDirectory",
+        label: "Working dir",
+        help: "Optional working directory for Codex search runs. Use this to isolate search from project-specific Codex config or MCP startup overhead.",
+        getValue: (config) => getCodexOptions(config)?.workingDirectory,
+        setValue: (config, value) => {
+          assignOptionalString(
+            ensureCodexOptions(config) as Record<
+              string,
+              string | number | boolean | Record<string, unknown> | undefined
+            >,
+            "workingDirectory",
             value,
           );
           cleanupEmpty(config, "options");
